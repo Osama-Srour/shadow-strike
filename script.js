@@ -87,7 +87,9 @@ let enemyTurn = () => {
 
 let updateUI = ()=>{
     document.getElementById("hero-hp").innerHTML = state.heroHp ; 
-    document.getElementById("enemy-hp").innerHTML = state.enemyHP ; 
+    document.getElementById("enemy-hp").innerHTML = state.enemyHP ;
+    updateBar("hp-value", state.heroHp) 
+    updateBar("enemy-hp-value", state.enemyHP)
     document.getElementById("round").innerHTML ="Round " + state.round
     document.getElementById("msg").innerHTML = state.msg
 
@@ -107,4 +109,14 @@ let resetGame = () =>{
     document.getElementById("heroDefendbtn").disabled = false
     updateUI()
     document.getElementById("msg").innerHTML = ""
+}
+
+let updateBar = (elementId, hp) => {
+    document.getElementById(elementId).style.width = hp + "%"
+    if (hp < 30)
+        document.getElementById(elementId).style.background = "red"
+    else if (hp < 60)
+        document.getElementById(elementId).style.background = "yellow"
+    else
+        document.getElementById(elementId).style.background = "green"
 }
