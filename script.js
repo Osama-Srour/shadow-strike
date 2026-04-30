@@ -8,9 +8,28 @@ let state = {
     round: 0 
 }
 
+
+let spawnEnemy= () =>{
+
+    fetch(`https://pokeapi.co/api/v2/pokemon/${getRandom(1,151)}`)
+.then(res => res.json())
+.then(data =>{
+    console.log(data.name);
+    
+     document.getElementById("enemy-name").innerHTML = data.name
+
+    // let img = document.createElement("img")
+    // img.src = data.sprites.front_default
+    // img.id= "enemy-img"
+    document.getElementById("enemy-img").src = data.sprites.front_default
+})
+
+}
+
 let heroAttack = () => {
     let damage = getRandom(10 , 30);
     state.enemyHP = Math.max(state.enemyHP-damage, 0) ;
+    
     state.msg += "you Attack with damage :" + damage  + " , "; 
     checkifGameOver()
     updateUI()
@@ -86,6 +105,7 @@ let enemyTurn = () => {
 }
 
 let updateUI = ()=>{
+    
     document.getElementById("hero-hp").innerHTML = state.heroHp ; 
     document.getElementById("enemy-hp").innerHTML = state.enemyHP ;
     updateBar("hp-value", state.heroHp) 
@@ -109,6 +129,7 @@ let resetGame = () =>{
     document.getElementById("heroDefendbtn").disabled = false
     updateUI()
     document.getElementById("msg").innerHTML = ""
+    spawnEnemy()
 }
 
 let updateBar = (elementId, hp) => {
@@ -120,3 +141,5 @@ let updateBar = (elementId, hp) => {
     else
         document.getElementById(elementId).style.background = "green"
 }
+
+spawnEnemy()
